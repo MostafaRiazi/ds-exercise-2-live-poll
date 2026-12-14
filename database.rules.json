@@ -1,0 +1,31 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "session": {
+   "public": {
+    ".read": "auth != null",
+    ".write": "auth != null && auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'"
+   },
+   "private": {
+    ".read": "auth != null && auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'",
+    ".write": "auth != null && auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'"
+   },
+   "responses": {
+    ".read": "auth != null && auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'",
+    ".write": "auth != null && auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'",
+    "$uid": {
+     ".read": "auth != null && auth.uid === $uid",
+     "$question": {
+      ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'anonymous' && root.child('session/public/state').val() === 'open' && ($question === 'q1' || $question === 'q2' || $question === 'q3')",
+      ".validate": "newData.isString() && (newData.val() === 'A' || newData.val() === 'B' || newData.val() === 'C' || newData.val() === 'D')"
+     }
+    }
+   },
+   "results": {
+    ".read": "auth != null && (root.child('session/public/state').val() === 'results' || (auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'))",
+    ".write": "auth != null && auth.uid === 'REPLACE_WITH_TEACHER_UID' && auth.token.firebase.sign_in_provider === 'password'"
+   }
+  }
+ }
+}
